@@ -28,9 +28,30 @@ _server_copy.html
 index_fixed.html
 
 # Local copied repositories / temporary workspaces
-global/
 global-repo-temp/
 tem/
+
+# Global logistics app: keep source/config, ignore generated/local-heavy files
+global/node_modules/
+global/server/node_modules/
+global/server/logs/
+global/server/memory/
+global/recovered-docx-text/
+global/artifacts-*.png
+global/*.docx
+global/*.log
+global/*.err
+global/vite.log
+global/test*.json
+global/test*.mjs
+global/server/*.log
+global/server/*.err
+global/server/err.txt
+global/server/log.txt
+global/server/worker-test-err.log
+global/server/test*.mjs
+global/server/data/aircraft-points.json
+global/server/data/aircraft-trails.json
 
 # Build/cache output
 dist/

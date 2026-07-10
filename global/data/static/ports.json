@@ -1,0 +1,22 @@
+[
+  {"id":"port-shanghai","name":"Shanghai Port","country":"China","lat":30.6259,"lon":122.0636,"type":"port","throughput":4700,"riskLevel":"low","description":"World's busiest container port."},
+  {"id":"port-singapore","name":"Singapore Port","country":"Singapore","lat":1.28,"lon":103.84,"type":"port","throughput":3700,"riskLevel":"low","description":"Major transshipment hub."},
+  {"id":"port-ningbo","name":"Ningbo-Zhoushan Port","country":"China","lat":29.9425,"lon":122.3072,"type":"port","throughput":3100,"riskLevel":"low","description":"Key deep-water port."},
+  {"id":"port-busan","name":"Busan Port","country":"South Korea","lat":35.1,"lon":129.05,"type":"port","throughput":2200,"riskLevel":"low","description":"Major NE Asian hub."},
+  {"id":"port-rotterdam","name":"Rotterdam Port","country":"Netherlands","lat":51.96,"lon":4.04,"type":"port","throughput":1500,"riskLevel":"low","description":"Largest seaport in Europe."},
+  {"id":"port-jebel-ali","name":"Dubai Jebel Ali Port","country":"UAE","lat":25.01,"lon":55.07,"type":"port","throughput":1400,"riskLevel":"low","description":"Largest Middle East port."},
+  {"id":"port-klang","name":"Port Klang","country":"Malaysia","lat":3.0,"lon":101.4,"type":"port","throughput":1400,"riskLevel":"medium","description":"Malaysia's busiest port."},
+  {"id":"port-antwerp","name":"Antwerp-Bruges Port","country":"Belgium","lat":51.28,"lon":4.35,"type":"port","throughput":1200,"riskLevel":"low","description":"Second-largest European port."},
+  {"id":"port-los-angeles","name":"Port of Los Angeles","country":"United States","lat":33.74,"lon":-118.27,"type":"port","throughput":1000,"riskLevel":"medium","description":"America's busiest container port."},
+  {"id":"port-hamburg","name":"Hamburg Port","country":"Germany","lat":53.55,"lon":9.99,"type":"port","throughput":870,"riskLevel":"medium","description":"Germany's largest seaport."},
+  {"id":"port-qingdao","name":"Qingdao Port","country":"China","lat":36.0831,"lon":120.3327,"type":"port","throughput":780,"riskLevel":"low","description":"Major Chinese port."},
+  {"id":"port-tianjin","name":"Tianjin Port","country":"China","lat":38.9926,"lon":117.7486,"type":"port","throughput":750,"riskLevel":"low","description":"Northern China hub."},
+  {"id":"port-shenzhen","name":"Shenzhen Port","country":"China","lat":22.5553,"lon":114.2655,"type":"port","throughput":730,"riskLevel":"low","description":"Major Pearl River Delta port."},
+  {"id":"port-gwangyang","name":"Gwangyang Port","country":"South Korea","lat":34.93,"lon":127.7,"type":"port","throughput":650,"riskLevel":"low","description":"South Korean industrial port."},
+  {"id":"port-kwang","name":"Kaohsiung Port","country":"Taiwan","lat":22.6163,"lon":120.2654,"type":"port","throughput":600,"riskLevel":"medium","description":"Major transshipment hub."},
+  {"id":"port-las-palmas","name":"Port of Las Palmas","country":"Spain","lat":28.14,"lon":-15.42,"type":"port","throughput":520,"riskLevel":"medium","description":"Key Atlantic hub."},
+  {"id":"port-colombo","name":"Colombo Port","country":"Sri Lanka","lat":6.95,"lon":79.85,"type":"port","throughput":490,"riskLevel":"low","description":"South Asian transshipment hub."},
+  {"id":"port-salalah","name":"Port of Salalah","country":"Oman","lat":16.94,"lon":54.0,"type":"port","throughput":460,"riskLevel":"high","description":"Arabian Sea transshipment port."},
+  {"id":"port-gioia-tauro","name":"Gioia Tauro Port","country":"Italy","lat":38.45,"lon":15.9,"type":"port","throughput":430,"riskLevel":"low","description":"Mediterranean transshipment hub."},
+  {"id":"port-santos","name":"Santos Port","country":"Brazil","lat":-23.95,"lon":-46.33,"type":"port","throughput":400,"riskLevel":"medium","description":"Largest port in Latin America."}
+]

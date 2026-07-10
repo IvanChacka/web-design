@@ -1,0 +1,22 @@
+[
+  {"id":"vs-001","name":"EVER GIVEN II","type":"container","mmsi":235000001,"lat":30.5,"lon":122.3,"speed":12.5,"course":45,"destination":"Shanghai"},
+  {"id":"vs-002","name":"COSCO PRIDE","type":"container","mmsi":235000002,"lat":5.0,"lon":100.5,"speed":14.0,"course":30,"destination":"Singapore"},
+  {"id":"vs-003","name":"MAERSK HONAM","type":"container","mmsi":235000003,"lat":2.8,"lon":104.0,"speed":15.2,"course":25,"destination":"Singapore"},
+  {"id":"vs-004","name":"CMA CGM TITAN","type":"container","mmsi":235000004,"lat":52.5,"lon":1.5,"speed":13.8,"course":10,"destination":"Rotterdam"},
+  {"id":"vs-005","name":"MSC RACHELE","type":"container","mmsi":235000005,"lat":34.5,"lon":-119.0,"speed":16.0,"course":320,"destination":"Los Angeles"},
+  {"id":"vs-006","name":"OOCL HONGKONG","type":"container","mmsi":235000006,"lat":22.5,"lon":114.5,"speed":11.5,"course":50,"destination":"Hong Kong"},
+  {"id":"vs-007","name":"HMM ALGECIRAS","type":"container","mmsi":235000007,"lat":36.5,"lon":4.5,"speed":17.0,"course":280,"destination":"Rotterdam"},
+  {"id":"vs-008","name":"ONE APUS","type":"container","mmsi":235000008,"lat":35.0,"lon":140.5,"speed":10.0,"course":60,"destination":"Tokyo"},
+  {"id":"vs-009","name":"YANG MING VICTORY","type":"container","mmsi":235000009,"lat":1.5,"lon":104.5,"speed":12.0,"course":35,"destination":"Singapore"},
+  {"id":"vs-010","name":"EVER ACE","type":"container","mmsi":235000010,"lat":55.0,"lon":3.0,"speed":14.5,"course":15,"destination":"Rotterdam"},
+  {"id":"vs-011","name":"APL VANCOUVER","type":"container","mmsi":235000011,"lat":34.0,"lon":-118.5,"speed":15.5,"course":310,"destination":"Los Angeles"},
+  {"id":"vs-012","name":"MOL TREASURE","type":"container","mmsi":235000012,"lat":24.0,"lon":118.5,"speed":13.0,"course":55,"destination":"Kaohsiung"},
+  {"id":"vs-013","name":"KOTA KAYA","type":"container","mmsi":235000013,"lat":1.8,"lon":101.5,"speed":11.0,"course":40,"destination":"Port Klang"},
+  {"id":"vs-014","name":"HAPAG LLOYD HAMBURG","type":"container","mmsi":235000014,"lat":54.0,"lon":8.5,"speed":13.5,"course":20,"destination":"Hamburg"},
+  {"id":"vs-015","name":"ZIM MOUNT CARMEL","type":"container","mmsi":235000015,"lat":32.5,"lon":35.0,"speed":16.5,"course":290,"destination":"Haifa"},
+  {"id":"vs-016","name":"MAERSK MCKINNEY","type":"container","mmsi":235000016,"lat":25.0,"lon":55.5,"speed":14.0,"course":30,"destination":"Jebel Ali"},
+  {"id":"vs-017","name":"MSC DIANA","type":"container","mmsi":235000017,"lat":36.0,"lon":-5.0,"speed":15.0,"course":270,"destination":"Rotterdam"},
+  {"id":"vs-018","name":"CMA CGM LOUIS BLERIOT","type":"container","mmsi":235000018,"lat":-24.0,"lon":-46.5,"speed":12.8,"course":350,"destination":"Santos"},
+  {"id":"vs-019","name":"COSCO SHIPPING SOLAR","type":"container","mmsi":235000019,"lat":6.5,"lon":80.0,"speed":13.2,"course":60,"destination":"Colombo"},
+  {"id":"vs-020","name":"EVER LIVING","type":"container","mmsi":235000020,"lat":17.0,"lon":54.0,"speed":15.8,"course":40,"destination":"Salalah"}
+]

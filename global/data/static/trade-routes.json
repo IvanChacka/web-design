@@ -1,0 +1,12 @@
+[
+  {"id":"trade-01","type":"trade","from":{"name":"China","lat":35.0,"lon":105.0},"to":{"name":"United States","lat":39.8,"lon":-98.5},"value":6850,"commodity":"Electronics","weight":0.25,"riskLevel":"medium"},
+  {"id":"trade-02","type":"trade","from":{"name":"China","lat":35.0,"lon":105.0},"to":{"name":"European Union","lat":50.0,"lon":10.0},"value":5200,"commodity":"Machinery","weight":0.2,"riskLevel":"low"},
+  {"id":"trade-03","type":"trade","from":{"name":"United States","lat":39.8,"lon":-98.5},"to":{"name":"European Union","lat":50.0,"lon":10.0},"value":4100,"commodity":"Pharmaceuticals","weight":0.15,"riskLevel":"low"},
+  {"id":"trade-04","type":"trade","from":{"name":"China","lat":35.0,"lon":105.0},"to":{"name":"Japan","lat":36.0,"lon":138.0},"value":3200,"commodity":"Electronics,Machinery","weight":0.12,"riskLevel":"low"},
+  {"id":"trade-05","type":"trade","from":{"name":"European Union","lat":50.0,"lon":10.0},"to":{"name":"United States","lat":39.8,"lon":-98.5},"value":3800,"commodity":"Vehicles,Chemicals","weight":0.14,"riskLevel":"low"},
+  {"id":"trade-06","type":"trade","from":{"name":"Middle East","lat":25.0,"lon":50.0},"to":{"name":"China","lat":35.0,"lon":105.0},"value":2600,"commodity":"Crude Oil","weight":0.35,"riskLevel":"high"},
+  {"id":"trade-07","type":"trade","from":{"name":"Middle East","lat":25.0,"lon":50.0},"to":{"name":"European Union","lat":50.0,"lon":10.0},"value":2100,"commodity":"Crude Oil,Petrochemicals","weight":0.28,"riskLevel":"high"},
+  {"id":"trade-08","type":"trade","from":{"name":"South Korea","lat":36.0,"lon":128.0},"to":{"name":"United States","lat":39.8,"lon":-98.5},"value":1800,"commodity":"Electronics,Vehicles","weight":0.08,"riskLevel":"low"},
+  {"id":"trade-09","type":"trade","from":{"name":"India","lat":20.0,"lon":78.0},"to":{"name":"European Union","lat":50.0,"lon":10.0},"value":1400,"commodity":"Textiles,Pharma","weight":0.06,"riskLevel":"low"},
+  {"id":"trade-10","type":"trade","from":{"name":"Brazil","lat":-14.0,"lon":-55.0},"to":{"name":"China","lat":35.0,"lon":105.0},"value":1800,"commodity":"Soybeans,Iron Ore","weight":0.22,"riskLevel":"medium"}
+]

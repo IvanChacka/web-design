@@ -1,0 +1,22 @@
+[
+  {"id":"air-hkg","name":"Hong Kong International Airport","country":"Hong Kong","iata":"HKG","lat":22.3193,"lon":113.9188,"type":"airport","cargoVolume":4800,"riskLevel":"low","description":"World's busiest cargo airport."},
+  {"id":"air-mem","name":"Memphis International Airport","country":"United States","iata":"MEM","lat":35.0424,"lon":-89.9767,"type":"airport","cargoVolume":4400,"riskLevel":"low","description":"FedEx global hub."},
+  {"id":"air-pvg","name":"Shanghai Pudong International Airport","country":"China","iata":"PVG","lat":31.1443,"lon":121.8083,"type":"airport","cargoVolume":3800,"riskLevel":"low","description":"Major air cargo gateway."},
+  {"id":"air-anc","name":"Anchorage International Airport","country":"United States","iata":"ANC","lat":61.1743,"lon":-149.9962,"type":"airport","cargoVolume":3500,"riskLevel":"medium","description":"Critical transpacific refueling hub."},
+  {"id":"air-icn","name":"Incheon International Airport","country":"South Korea","iata":"ICN","lat":37.4602,"lon":126.4407,"type":"airport","cargoVolume":2800,"riskLevel":"low","description":"Major NE Asian air cargo hub."},
+  {"id":"air-dxb","name":"Dubai International Airport","country":"UAE","iata":"DXB","lat":25.2532,"lon":55.3657,"type":"airport","cargoVolume":2500,"riskLevel":"low","description":"Middle Eastern cargo hub."},
+  {"id":"air-lax","name":"Los Angeles International Airport","country":"United States","iata":"LAX","lat":33.9416,"lon":-118.4085,"type":"airport","cargoVolume":2200,"riskLevel":"medium","description":"Pacific gateway airport."},
+  {"id":"air-fra","name":"Frankfurt Airport","country":"Germany","iata":"FRA","lat":50.0379,"lon":8.5622,"type":"airport","cargoVolume":2100,"riskLevel":"low","description":"Europe's largest air cargo hub."},
+  {"id":"air-nrt","name":"Tokyo Narita Airport","country":"Japan","iata":"NRT","lat":35.7674,"lon":140.3925,"type":"airport","cargoVolume":2000,"riskLevel":"low","description":"Major Japanese cargo gateway."},
+  {"id":"air-cdg","name":"Paris-Charles de Gaulle Airport","country":"France","iata":"CDG","lat":49.0097,"lon":2.5479,"type":"airport","cargoVolume":1900,"riskLevel":"low","description":"Key European cargo hub."},
+  {"id":"air-sin","name":"Singapore Changi Airport","country":"Singapore","iata":"SIN","lat":1.3592,"lon":103.9894,"type":"airport","cargoVolume":1850,"riskLevel":"low","description":"Southeast Asian air hub."},
+  {"id":"air-lhr","name":"London Heathrow Airport","country":"United Kingdom","iata":"LHR","lat":51.47,"lon":-0.4543,"type":"airport","cargoVolume":1700,"riskLevel":"medium","description":"UK's largest cargo airport."},
+  {"id":"air-ist","name":"Istanbul Airport","country":"Turkey","iata":"IST","lat":41.2758,"lon":28.7519,"type":"airport","cargoVolume":1600,"riskLevel":"medium","description":"Eurasian cargo hub."},
+  {"id":"air-doh","name":"Hamad International Airport","country":"Qatar","iata":"DOH","lat":25.2731,"lon":51.6081,"type":"airport","cargoVolume":1500,"riskLevel":"low","description":"Middle Eastern cargo hub."},
+  {"id":"air-ams","name":"Amsterdam Schiphol Airport","country":"Netherlands","iata":"AMS","lat":52.3086,"lon":4.7639,"type":"airport","cargoVolume":1450,"riskLevel":"low","description":"European air cargo hub."},
+  {"id":"air-kix","name":"Kansai International Airport","country":"Japan","iata":"KIX","lat":34.432,"lon":135.2304,"type":"airport","cargoVolume":1400,"riskLevel":"medium","description":"Osaka area cargo hub."},
+  {"id":"air-can","name":"Guangzhou Baiyun Airport","country":"China","iata":"CAN","lat":23.3925,"lon":113.2988,"type":"airport","cargoVolume":1350,"riskLevel":"low","description":"South China air cargo hub."},
+  {"id":"air-lej","name":"Leipzig/Halle Airport","country":"Germany","iata":"LEJ","lat":51.4308,"lon":12.2466,"type":"airport","cargoVolume":1300,"riskLevel":"low","description":"DHL global hub."},
+  {"id":"air-cvg","name":"Cincinnati/Northern Kentucky Airport","country":"United States","iata":"CVG","lat":39.0489,"lon":-84.6678,"type":"airport","cargoVolume":1250,"riskLevel":"low","description":"Amazon Air hub."},
+  {"id":"air-tpe","name":"Taiwan Taoyuan Airport","country":"Taiwan","iata":"TPE","lat":25.0764,"lon":121.2238,"type":"airport","cargoVolume":1200,"riskLevel":"medium","description":"East Asian cargo hub."}
+]

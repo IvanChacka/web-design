@@ -1,0 +1,10 @@
+[
+  {"id":"risk-01","type":"geopolitical","title":"Red Sea Houthi Attacks","severity":8,"lat":15.5,"lon":42.5,"description":"Increased Houthi attacks on commercial vessels in the Bab el-Mandeb strait. Major shipping lines rerouting via Cape of Good Hope."},
+  {"id":"risk-02","type":"weather","title":"Typhoon Season East Asia","severity":6,"lat":20.0,"lon":125.0,"description":"Active typhoon season affecting major Asian ports (Shanghai, Hong Kong, Kaohsiung, Busan). Potential port closures and delays."},
+  {"id":"risk-03","type":"geopolitical","title":"Panama Canal Drought Restrictions","severity":5,"lat":9.0,"lon":-79.5,"description":"Low water levels continue to restrict daily transit capacity through the Panama Canal. Surcharges and extended delays."},
+  {"id":"risk-04","type":"geopolitical","title":"South China Sea Tensions","severity":7,"lat":12.0,"lon":115.0,"description":"Increased naval patrols and disputed territorial claims affecting shipping routes near the Spratly Islands."},
+  {"id":"risk-05","type":"cyber","title":"Port Cyber Attack (Rotterdam)","severity":5,"lat":51.96,"lon":4.04,"description":"Suspected ransomware attack on Rotterdam Port IT systems causing container tracking disruptions."},
+  {"id":"risk-06","type":"labor","title":"US West Coast Port Labor Negotiations","severity":4,"lat":35.0,"lon":-120.0,"description":"Ongoing union negotiations at Los Angeles and Long Beach ports. Risk of work slowdowns or strikes."},
+  {"id":"risk-07","type":"weather","title":"North Atlantic Storm Season","severity":5,"lat":42.0,"lon":-40.0,"description":"Severe Atlantic storm system disrupting transatlantic shipping routes. Delays and cargo damage risk."},
+  {"id":"risk-08","type":"geopolitical","title":"Strait of Hormuz Tensions","severity":8,"lat":26.5,"lon":56.0,"description":"Increased geopolitical tensions in the Strait of Hormuz affecting oil tanker transits and insurance premiums."}
+]
