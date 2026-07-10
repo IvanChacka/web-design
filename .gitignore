@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Logs and runtime output
+*.log
+*-err.txt
+*-out.txt
+portal-err*.txt
+portal-out*.txt
+server-err.log
+server-out.log
+
+# Runtime data generated locally
+password-requests.json
+registrations.json
+tickets.json
+users.json
+
+# Temporary/debug helper scripts and snapshots
+_*.mjs
+_server_copy.html
+index_fixed.html
+
+# Local copied repositories / temporary workspaces
+global/
+global-repo-temp/
+tem/
+
+# Build/cache output
+dist/
+build/
+.cache/
+.vite/
+coverage/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/

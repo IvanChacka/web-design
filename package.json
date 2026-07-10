@@ -1,0 +1,14 @@
+{
+  "name": "zhdl-portal",
+  "version": "1.0.0",
+  "description": "ZHDL 智能航运气象系统 — 统一门户",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

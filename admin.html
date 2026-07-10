@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZHDL 开发者平台</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #0a1628;
+  color: #c8d6e5;
+  min-height: 100vh;
+}
+a { color: #5a9eff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Login */
+#login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.login-card {
+  background: linear-gradient(135deg, #0b1a2e 0%, #1a2d42 100%);
+  border: 1px solid rgba(100,180,255,0.2);
+  border-radius: 16px; padding: 48px 40px; width: 380px; text-align: center;
+}
+.login-card h1 { font-size: 22px; color: #e0e8f0; margin-bottom: 4px; }
+.login-card p { font-size: 13px; color: #667788; margin-bottom: 28px; }
+.login-card input {
+  width: 100%; padding: 12px 16px; margin-bottom: 12px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; color: #e0e8f0; font-size: 14px; outline: none;
+}
+.login-card input:focus { border-color: #5a9eff; }
+.login-card button {
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, #1a6bff, #0d4fcc);
+  border: none; border-radius: 8px; color: #fff; font-size: 14px;
+  font-weight: 600; cursor: pointer;
+}
+.login-card button:hover { background: linear-gradient(135deg, #2a7bff, #1d5fdc); }
+.login-card .error { color: #ff6b6b; font-size: 13px; margin-top: 12px; }
+
+/* Dashboard */
+#dashboard { display: none; padding: 32px 24px; max-width: 1000px; margin: 0 auto; }
+.dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.dash-header h1 { font-size: 24px; color: #e0e8f0; }
+.dash-header .user-badge {
+  font-size: 13px; color: #8899aa;
+  background: rgba(255,255,255,0.06); padding: 6px 14px; border-radius: 8px;
+}
+
+/* Tabs */
+.tabs { display: flex; gap: 2px; margin-bottom: 20px; background: rgba(255,255,255,0.04); border-radius: 10px; padding: 4px; }
+.tab {
+  flex: 1; padding: 10px; text-align: center; border-radius: 8px;
+  cursor: pointer; font-size: 14px; color: #667788; transition: all 0.2s;
+  border: none; background: transparent;
+}
+.tab.active { background: rgba(90,158,255,0.15); color: #5a9eff; font-weight: 600; }
+.tab:hover { color: #8899aa; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Stats */
+.stats-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px; margin-bottom: 24px;
+}
+.stat-card {
+  background: linear-gradient(135deg, #0f1f35 0%, #1a2d42 100%);
+  border: 1px solid rgba(100,180,255,0.15);
+  border-radius: 12px; padding: 20px; text-align: center;
+}
+.stat-card .num { font-size: 32px; font-weight: 700; color: #5edc8a; }
+.stat-card .label { font-size: 13px; color: #667788; margin-top: 4px; }
+
+/* Section titles */
+.section-title { font-size: 16px; color: #8899aa; margin-bottom: 12px; }
+.section-title span { color: #ffa502; }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  text-align: left; font-size: 12px; color: #667788;
+  padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.06);
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.data-table td {
+  padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+}
+.actions { display: flex; gap: 8px; }
+.btn-approve, .btn-reject, .btn-kick, .btn-small {
+  padding: 6px 18px; border: none; border-radius: 6px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.btn-approve { background: linear-gradient(135deg, #2ecc71, #27ae60); color: #fff; }
+.btn-reject { background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; }
+.btn-kick { background: linear-gradient(135deg, #ff6b6b, #e74c3c); color: #fff; }
+.btn-small { padding: 4px 12px; font-size: 12px; }
+.empty-state { color: #667788; font-size: 14px; padding: 24px 0; text-align: center; }
+
+/* Toast */
+.toast {
+  position: fixed; top: 20px; right: 20px;
+  padding: 12px 20px; border-radius: 8px; font-size: 14px;
+  z-index: 999; display: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.toast.success { background: #2ecc71; color: #fff; display: block; }
+.toast.error { background: #e74c3c; color: #fff; display: block; }
+.toast.info { background: #5a9eff; color: #fff; display: block; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+}
+.modal-overlay.active { display: flex; }
+.modal-card {
+  background: linear-gradient(135deg, #0f1f35 0%, #1a2d42 100%);
+  border: 1px solid rgba(100,180,255,0.2);
+  border-radius: 16px; padding: 32px; width: 520px; max-width: 90vw;
+  max-height: 80vh; overflow-y: auto; position: relative;
+}
+.modal-card h2 { font-size: 18px; color: #e0e8f0; margin-bottom: 4px; }
+.modal-card .modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: none; border: none; color: #667788; font-size: 22px;
+  cursor: pointer; line-height: 1;
+}
+.modal-card .modal-close:hover { color: #e0e8f0; }
+.modal-card .meta { font-size: 13px; color: #667788; margin-bottom: 20px; }
+.modal-card .field { margin-bottom: 16px; }
+.modal-card .field label { font-size: 12px; color: #8899aa; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+.modal-card .field .val { font-size: 14px; color: #e0e8f0; line-height: 1.6; white-space: pre-wrap; word-break: break-word; background: rgba(255,255,255,0.04); padding: 12px; border-radius: 8px; }
+.modal-card .status-bar { display: flex; gap: 8px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+/* Clickable row */
+.clickable-row { cursor: pointer; transition: background 0.15s; }
+.clickable-row:hover { background: rgba(90,158,255,0.08); }
+
+/* Tag */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+.tag-pending { background: rgba(255,165,0,0.2); color: #ffa502; }
+.tag-open { background: rgba(90,158,255,0.2); color: #5a9eff; }
+.tag-approved { background: rgba(46,204,113,0.2); color: #2ecc71; }
+.tag-rejected { background: rgba(231,76,60,0.2); color: #e74c3c; }
+</style>
+</head>
+<body>
+
+<div id="login-page">
+  <div class="login-card">
+    <h1>🔧 开发者平台</h1>
+    <p>ZHDL 系统管理后台</p>
+    <input type="text" id="admin-user" placeholder="用户名" value="zhdl" readonly style="opacity:0.6;cursor:not-allowed">
+    <input type="password" id="admin-pass" placeholder="密码" autofocus>
+    <button id="admin-login-btn">登录</button>
+    <div class="error" id="login-error"></div>
+  </div>
+</div>
+
+<div id="dashboard">
+  <div class="dash-header">
+    <h1>🔧 开发者平台</h1>
+    <div><span class="user-badge">zhdl · 管理员</span></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="num" id="stat-users">-</div><div class="label">注册用户</div></div>
+    <div class="stat-card"><div class="num" id="stat-pending">-</div><div class="label">待审批注册</div></div>
+    <div class="stat-card"><div class="num" id="stat-approved">-</div><div class="label">已批准</div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" data-tab="tab-reg">📋 审批</button>
+    <button class="tab" data-tab="tab-users">👥 用户</button>
+    <button class="tab" data-tab="tab-pwd">🔑 密码</button>
+    <button class="tab" data-tab="tab-tickets">📮 工单</button>
+  </div>
+
+  <!-- Tab: 审批注册 -->
+  <div class="tab-content active" id="tab-reg">
+    <div class="section-title">📋 待审批注册 <span id="pending-count">(0)</span></div>
+    <table class="data-table">
+      <thead><tr><th>用户名</th><th>申请时间</th><th>操作</th></tr></thead>
+      <tbody id="pending-list"><tr><td class="empty-state" colspan="3">暂无待审批申请</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Tab: 用户管理 -->
+  <div class="tab-content" id="tab-users">
+    <div class="section-title">👥 已注册用户 <span id="user-count">(0)</span></div>
+    <table class="data-table">
+      <thead><tr><th>用户名</th><th>注册时间</th><th>角色</th><th>操作</th></tr></thead>
+      <tbody id="user-list"><tr><td class="empty-state" colspan="4">暂无用户</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Tab: 密码修改 -->
+  <div class="tab-content" id="tab-pwd">
+    <div class="section-title">🔑 待审批密码修改 <span id="pwd-count">(0)</span></div>
+    <table class="data-table">
+      <thead><tr><th>用户名</th><th>新密码</th><th>申请时间</th><th>操作</th></tr></thead>
+      <tbody id="pwd-list"><tr><td class="empty-state" colspan="4">暂无密码修改申请</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Tab: 工单管理 -->
+  <div class="tab-content" id="tab-tickets">
+    <div class="section-title">📮 用户工单 <span id="ticket-count">(0)</span></div>
+    <table class="data-table">
+      <thead><tr><th>工单号</th><th>用户</th><th>标题</th><th>时间</th><th>状态</th></tr></thead>
+      <tbody id="ticket-list"><tr><td class="empty-state" colspan="5">暂无工单</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Ticket Detail Modal -->
+<div class="modal-overlay" id="ticket-detail-modal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeTicketDetail()">×</button>
+    <h2 id="ticket-detail-title">工单详情</h2>
+    <div class="meta" id="ticket-detail-meta"></div>
+    <div class="field">
+      <label>工单号</label>
+      <div class="val" id="ticket-detail-id"></div>
+    </div>
+    <div class="field">
+      <label>用户</label>
+      <div class="val" id="ticket-detail-user"></div>
+    </div>
+    <div class="field">
+      <label>标题</label>
+      <div class="val" id="ticket-detail-title-text"></div>
+    </div>
+    <div class="field">
+      <label>详细内容</label>
+      <div class="val" id="ticket-detail-content"></div>
+    </div>
+    <div class="status-bar">
+      <span id="ticket-detail-status"></span>
+      <span style="font-size:13px;color:#667788;" id="ticket-detail-time"></span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const AUTH_KEY = 'zhdl_admin_token';
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast ' + type;
+  setTimeout(() => { t.className = 'toast'; }, 3000);
+}
+
+async function apiPost(path, data) {
+  const r = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  return r.json();
+}
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'tab-users') loadUsers();
+    if (tab.dataset.tab === 'tab-pwd') loadPwdReqs();
+    if (tab.dataset.tab === 'tab-tickets') loadTickets();
+  });
+});
+
+// Login
+document.getElementById('admin-login-btn').addEventListener('click', async () => {
+  const pass = document.getElementById('admin-pass').value;
+  if (!pass) { document.getElementById('login-error').textContent = '请输入密码'; return; }
+  document.getElementById('login-error').textContent = '';
+  const r = await apiPost('/api/admin/login', { username: 'zhdl', password: pass });
+  if (r.ok) {
+    localStorage.setItem(AUTH_KEY, r.token);
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    loadDashboard();
+  } else {
+    document.getElementById('login-error').textContent = r.msg || '登录失败';
+  }
+});
+document.getElementById('admin-pass').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('admin-login-btn').click();
+});
+
+// Check saved session
+const savedToken = localStorage.getItem(AUTH_KEY);
+if (savedToken) {
+  document.getElementById('login-page').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+}
+
+const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+
+async function loadDashboard() {
+  const token = localStorage.getItem(AUTH_KEY);
+  if (!token) { location.reload(); return; }
+  try {
+    const r = await fetch('/api/admin/dashboard?token=' + encodeURIComponent(token));
+    const d = await r.json();
+    if (!d.ok) {
+      localStorage.removeItem(AUTH_KEY);
+      document.getElementById('login-page').style.display = 'flex';
+      document.getElementById('dashboard').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('stat-users').textContent = d.dashboard.userCount;
+    document.getElementById('stat-pending').textContent = d.dashboard.pendingRegistrations.length;
+    document.getElementById('stat-approved').textContent = d.dashboard.approvedCount;
+    document.getElementById('pending-count').textContent = '(' + d.dashboard.pendingRegistrations.length + ')';
+
+    // Registration pending list
+    const pbody = document.getElementById('pending-list');
+    if (d.dashboard.pendingRegistrations.length === 0) {
+      pbody.innerHTML = '<tr><td class="empty-state" colspan="3">暂无待审批申请</td></tr>';
+    } else {
+      pbody.innerHTML = d.dashboard.pendingRegistrations.map(r => {
+        const t = new Date(r.createdAt).toLocaleString('zh-CN', { hour12: false });
+        return '<tr><td>' + esc(r.username) + '</td><td>' + t + '</td><td class="actions">' +
+          '<button class="btn-approve" onclick="approveReg(\'' + esc(r.username) + '\')">批准</button>' +
+          '<button class="btn-reject" onclick="rejectReg(\'' + esc(r.username) + '\')">拒绝</button></td></tr>';
+      }).join('');
+    }
+
+    loadUsers();
+    loadPwdReqs();
+    loadTickets();
+  } catch (e) { showToast('加载失败: ' + e.message, 'error'); }
+}
+
+// Registration approval
+async function approveReg(u) {
+  const token = localStorage.getItem(AUTH_KEY);
+  const r = await apiPost('/api/admin/approve', { token, username: u });
+  showToast(r.msg, r.ok ? 'success' : 'error');
+  if (r.ok) loadDashboard();
+}
+async function rejectReg(u) {
+  const token = localStorage.getItem(AUTH_KEY);
+  const r = await apiPost('/api/admin/reject', { token, username: u });
+  showToast(r.msg, r.ok ? 'success' : 'error');
+  if (r.ok) loadDashboard();
+}
+
+// User management
+async function loadUsers() {
+  const token = localStorage.getItem(AUTH_KEY);
+  try {
+    const r = await fetch('/api/admin/users?token=' + encodeURIComponent(token));
+    const d = await r.json();
+    if (!d.ok) return;
+    document.getElementById('user-count').textContent = '(' + d.users.length + ')';
+    const body = document.getElementById('user-list');
+    if (d.users.length === 0) {
+      body.innerHTML = '<tr><td class="empty-state" colspan="4">暂无用户</td></tr>';
+    } else {
+      body.innerHTML = d.users.map(u => {
+        const t = u.registeredAt ? new Date(u.registeredAt).toLocaleString('zh-CN', { hour12: false }) : '-';
+        const role = u.isAdmin ? '<span class="tag tag-approved">管理员</span>' : '<span class="tag tag-open">用户</span>';
+        const kickBtn = u.isAdmin ? '' : '<button class="btn-kick btn-small" onclick="kickUser(\'' + esc(u.username) + '\')">移除</button>';
+        return '<tr><td>' + esc(u.username) + '</td><td>' + t + '</td><td>' + role + '</td><td>' + kickBtn + '</td></tr>';
+      }).join('');
+    }
+  } catch (e) { showToast('加载用户失败', 'error'); }
+}
+
+async function kickUser(u) {
+  if (!confirm('确定要移除用户 ' + u + ' 吗？')) return;
+  const token = localStorage.getItem(AUTH_KEY);
+  const r = await apiPost('/api/admin/kick-user', { token, username: u });
+  showToast(r.msg, r.ok ? 'info' : 'error');
+  if (r.ok) { loadUsers(); loadDashboard(); }
+}
+
+// Password change requests
+async function loadPwdReqs() {
+  const token = localStorage.getItem(AUTH_KEY);
+  try {
+    const r = await fetch('/api/admin/password-requests?token=' + encodeURIComponent(token));
+    const d = await r.json();
+    if (!d.ok) return;
+    document.getElementById('pwd-count').textContent = '(' + d.requests.length + ')';
+    const body = document.getElementById('pwd-list');
+    if (d.requests.length === 0) {
+      body.innerHTML = '<tr><td class="empty-state" colspan="4">暂无密码修改申请</td></tr>';
+    } else {
+      body.innerHTML = d.requests.map(req => {
+        const t = new Date(req.createdAt).toLocaleString('zh-CN', { hour12: false });
+        return '<tr><td>' + esc(req.username) + '</td><td><code>' + esc(req.newPassword) + '</code></td><td>' + t + '</td><td class="actions">' +
+          '<button class="btn-approve btn-small" onclick="approvePwd(\'' + req.id + '\')">批准</button>' +
+          '<button class="btn-reject btn-small" onclick="rejectPwd(\'' + req.id + '\')">拒绝</button></td></tr>';
+      }).join('');
+    }
+  } catch (e) { showToast('加载密码请求失败', 'error'); }
+}
+
+async function approvePwd(id) {
+  const token = localStorage.getItem(AUTH_KEY);
+  const r = await apiPost('/api/admin/approve-password-change', { token, id, approve: true });
+  showToast(r.msg, r.ok ? 'success' : 'error');
+  if (r.ok) loadPwdReqs();
+}
+async function rejectPwd(id) {
+  const token = localStorage.getItem(AUTH_KEY);
+  const r = await apiPost('/api/admin/approve-password-change', { token, id, approve: false });
+  showToast(r.msg, r.ok ? 'info' : 'error');
+  if (r.ok) loadPwdReqs();
+}
+
+// Tickets
+async function loadTickets() {
+  const token = localStorage.getItem(AUTH_KEY);
+  try {
+    const r = await fetch('/api/admin/tickets?token=' + encodeURIComponent(token));
+    const d = await r.json();
+    if (!d.ok) return;
+    ticketData = d.tickets;  // cache for detail modal
+    document.getElementById('ticket-count').textContent = '(' + d.tickets.length + ')';
+    const body = document.getElementById('ticket-list');
+    if (d.tickets.length === 0) {
+      body.innerHTML = '<tr><td class="empty-state" colspan="5">暂无工单</td></tr>';
+    } else {
+      body.innerHTML = d.tickets.map(tk => {
+        const t = new Date(tk.createdAt).toLocaleString('zh-CN', { hour12: false });
+        const statusTag = tk.status === 'open' ? '<span class="tag tag-open">待处理</span>' : '<span class="tag tag-approved">已处理</span>';
+        const safeId = esc(tk.id);
+        return '<tr class="clickable-row" onclick="showTicketDetail(\'' + safeId + '\')"><td>' + safeId + '</td><td>' + esc(tk.username) + '</td><td>' + esc(tk.title) + '</td><td>' + t + '</td><td>' + statusTag + '</td></tr>';
+      }).join('');
+    }
+  } catch (e) { showToast('加载工单失败', 'error'); }
+}
+
+// Ticket detail modal
+let ticketData = [];
+function showTicketDetail(id) {
+  const tk = ticketData.find(t => t.id === id);
+  if (!tk) return;
+  document.getElementById('ticket-detail-id').textContent = tk.id;
+  document.getElementById('ticket-detail-user').textContent = tk.username;
+  document.getElementById('ticket-detail-title-text').textContent = tk.title;
+  document.getElementById('ticket-detail-content').textContent = tk.content || '(无详细内容)';
+  const t = new Date(tk.createdAt).toLocaleString('zh-CN', { hour12: false });
+  document.getElementById('ticket-detail-time').textContent = t;
+  const statusTag = tk.status === 'open' ? '<span class="tag tag-open">待处理</span>' : '<span class="tag tag-approved">已处理</span>';
+  document.getElementById('ticket-detail-status').innerHTML = statusTag;
+  document.getElementById('ticket-detail-meta').textContent = '提交于 ' + t;
+  document.getElementById('ticket-detail-title').textContent = '📮 ' + esc(tk.title);
+  document.getElementById('ticket-detail-modal').classList.add('active');
+}
+function closeTicketDetail() {
+  document.getElementById('ticket-detail-modal').classList.remove('active');
+}
+// Close modal on overlay click
+document.getElementById('ticket-detail-modal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeTicketDetail();
+});
+// Close on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeTicketDetail();
+});
+
+// Initial load if already logged in
+if (savedToken) loadDashboard();
+</script>
+</body>
+</html>

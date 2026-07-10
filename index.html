@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHDL 智能航运气象系统</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #0a0e1a; color: #fff; }
+
+    #scene { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 40%, #0f1a3a 0%, #0a0e1a 60%, #050810 100%); }
+    #canvas { display: block; width: 100%; height: 100%; }
+
+    #cover {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    #cover.hidden { opacity: 0; transform: scale(0.95); pointer-events: none; }
+
+    .zhdl-logo { margin-bottom: 20px; }
+    .zhdl-logo .logo-img { height: 56px; width: auto; object-fit: contain; filter: drop-shadow(0 0 24px rgba(47,220,255,0.18)); }
+
+    .title-block { text-align: center; margin-bottom: 56px; }
+    .cover-title { font-size: 22px; font-weight: 300; letter-spacing: 8px; margin-bottom: 8px; color: rgba(255,255,255,0.65); }
+    .cover-sub { font-size: 13px; color: rgba(255,255,255,0.25); letter-spacing: 2px; font-weight: 300; }
+
+    .cover-buttons { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+    .cover-btn {
+      position: relative; width: 200px; height: 200px; border-radius: 20px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer; transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; color: #fff; font-size: 16px; letter-spacing: 4px; overflow: hidden;
+    }
+    .cover-btn::before {
+      content: ''; position: absolute; inset: 0; border-radius: 20px;
+      background: linear-gradient(135deg, transparent 40%, rgba(47,220,255,0.06) 100%);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .cover-btn:hover {
+      border-color: rgba(47,220,255,0.25); transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(47,220,255,0.08); background: rgba(255,255,255,0.06);
+    }
+    .cover-btn:hover::before { opacity: 1; }
+    .cover-btn:active { transform: translateY(-1px); }
+    .cover-btn .icon { width: 48px; height: 48px; }
+    .cover-btn .icon svg { width: 36px; height: 36px; stroke: #2fdcff; }
+    .cover-btn .label { font-weight: 500; }
+    .cover-btn .desc { font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 1px; font-weight: 300; }
+
+    #subapp-container { position: fixed; inset: 0; z-index: 5; display: none; }
+    #subapp-container.active { display: block; }
+    #subapp-frame { width: 100%; height: 100%; border: none; background: transparent; }
+
+    #back-btn {
+      position: absolute; left: 20px; bottom: 20px; z-index: 30;
+      display: flex; align-items: center; gap: 6px;
+      padding: 10px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(10,14,26,0.7); color: #fff;
+      font-size: 13px; cursor: pointer; transition: all 0.3s ease;
+      white-space: nowrap; backdrop-filter: blur(6px);
+    }
+    #back-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(47,220,255,0.4); }
+    #back-btn .arrow { font-size: 16px; margin-right: 2px; }
+    #back-btn.hidden { display: none !important; }
+
+    /* Settings button */
+    #settings-btn {
+      position: fixed; right: 20px; bottom: 20px; z-index: 30;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(10,14,26,0.6); color: rgba(255,255,255,0.5);
+      font-size: 20px; cursor: pointer; transition: all 0.3s ease;
+      backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+    }
+    #settings-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(47,220,255,0.3); color: #2fdcff; }
+    #settings-btn.hidden { display: none !important; }
+
+    /* Settings Modal */
+    #settings-modal {
+      position: fixed; inset: 0; z-index: 50;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    }
+    #settings-modal.active { display: flex; }
+    .settings-card {
+      background: linear-gradient(135deg, #0f1f35 0%, #1a2d42 100%);
+      border: 1px solid rgba(100,180,255,0.2);
+      border-radius: 16px; padding: 32px; width: 420px; max-width: 90vw;
+      max-height: 80vh; overflow-y: auto; position: relative;
+    }
+    .settings-card h2 { font-size: 20px; color: #e0e8f0; margin-bottom: 24px; text-align: center; }
+    .settings-card .close-btn {
+      position: absolute; top: 16px; right: 16px;
+      background: none; border: none; color: #667788; font-size: 22px;
+      cursor: pointer; line-height: 1;
+    }
+    .settings-card .close-btn:hover { color: #e0e8f0; }
+    .settings-section { margin-bottom: 20px; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); }
+    .settings-section h3 { font-size: 14px; color: #8899aa; margin-bottom: 12px; }
+    .settings-section input, .settings-section textarea {
+      width: 100%; padding: 10px 14px; margin-bottom: 8px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; color: #e0e8f0; font-size: 13px; outline: none; box-sizing: border-box;
+    }
+    .settings-section input:focus, .settings-section textarea:focus { border-color: #5a9eff; }
+    .settings-section textarea { min-height: 80px; resize: vertical; font-family: inherit; }
+    .settings-section button {
+      padding: 8px 20px; border: none; border-radius: 6px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      background: linear-gradient(135deg, #1a6bff, #0d4fcc); color: #fff;
+    }
+    .settings-section button:hover { opacity: 0.9; }
+    .settings-section .tip { font-size: 12px; color: #667788; margin-top: 6px; }
+    .settings-section .suc { font-size: 12px; color: #2ecc71; margin-top: 6px; }
+    .settings-section .err { font-size: 12px; color: #e74c3c; margin-top: 6px; }
+    .theme-toggle { display: flex; align-items: center; justify-content: space-between; }
+    .theme-toggle label { font-size: 14px; color: #c8d6e5; }
+
+    #loading { position: fixed; inset: 0; z-index: 15; display: none; align-items: center; justify-content: center; background: rgba(10,14,26,0.85); backdrop-filter: blur(4px); }
+    #loading.active { display: flex; }
+    .spinner { width: 32px; height: 32px; border: 2px solid rgba(47,220,255,0.15); border-top-color: #2fdcff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="scene"><canvas id="canvas"></canvas></div>
+
+  <div id="cover">
+    <div class="zhdl-logo">
+      <img src="/frontend/src/img/logo.png" alt="ZHDL" class="logo-img" />
+    </div>
+    <div class="title-block">
+      <div class="cover-title">智能航运气象系统</div>
+      <div class="cover-sub">Intelligent Maritime · Logistics · Health Intelligence Platform</div>
+    </div>
+    <div class="cover-buttons">
+      <button class="cover-btn" data-url="/tem/index.html" data-title="气象监控">
+        <span class="icon">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="2"/><line x1="32" y1="8" x2="32" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="60" x2="32" y2="56" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="4" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="32" x2="56" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M32 20 Q42 22 42 30 Q44 38 36 38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="label">气象监控</span>
+        <span class="desc">全球灾害预警 · 实时气象</span>
+      </button>
+      <button class="cover-btn" data-url="/global/dist/index.html" data-title="全球航线">
+        <span class="icon">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M32 14 Q36 22 42 22 Q44 22 46 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M32 50 Q28 44 24 42 Q20 40 18 42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="32" x2="18" y2="32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="46" y1="32" x2="50" y2="32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M28 26 L32 32 L38 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="2" fill="currentColor"/></svg>
+        </span>
+        <span class="label">全球航线</span>
+        <span class="desc">航运物流 · 供应链情报</span>
+      </button>
+      <button class="cover-btn" id="dev-platform-btn">
+        <span class="icon">
+          <svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="20" y1="28" x2="44" y2="28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="20" y1="36" x2="38" y2="36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="20" y1="44" x2="32" y2="44" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="label">开发者平台</span>
+        <span class="desc">系统管理 · 注册审批</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="loading"><div class="spinner"></div></div>
+
+  <button id="settings-btn" title="设置">⚙️</button>
+
+  
+    <!-- Settings Modal -->
+    <div id="settings-modal">
+      <div class="settings-card">
+        <button class="close-btn" onclick="this.parentElement.parentElement.classList.remove('active')">×</button>
+        <h2>⚙️ 设置</h2>
+
+        <!-- 修改密码 -->
+        <div class="settings-section">
+          <h3>🔑 修改密码</h3>
+          <input type="text" id="set-old-pwd" placeholder="当前用户名" readonly style="opacity:0.6">
+          <input type="password" id="set-old-pwd-input" placeholder="原密码" style="width:100%;padding:10px 14px;margin-bottom:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#e0e8f0;font-size:14px;">
+          <input type="password" id="set-new-pwd" placeholder="新密码">
+          <button id="set-pwd-btn">提交申请</button>
+          <div id="set-pwd-msg" class="tip">提交后需等待管理员审批</div>
+        </div>
+
+        <!-- 夜间模式 -->
+        <div class="settings-section">
+          <div class="theme-toggle">
+            <label>🌙 夜间模式</label>
+            <label style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:13px;color:#667788;">关闭</span>
+              <input type="checkbox" id="night-mode" checked style="width:auto">
+              <span style="font-size:13px;color:#667788;">开启</span>
+            </label>
+          </div>
+          <div class="tip">切换主题显示模式</div>
+        </div>
+
+        <!-- 提交工单 -->
+        <div class="settings-section">
+          <h3>📮 提交工单</h3>
+          <input type="text" id="ticket-user" placeholder="用户名" readonly style="opacity:0.6">
+          <input type="text" id="ticket-title" placeholder="工单标题">
+          <textarea id="ticket-content" placeholder="详细描述（可选）"></textarea>
+          <button id="ticket-btn">提交工单</button>
+          <div id="ticket-msg" class="tip">工单会提交给开发者后台处理</div>
+        </div>
+
+      </div>
+    </div>
+<div id="subapp-container">
+    <button id="back-btn" class="hidden"><span class="arrow">←</span> 返回首页</button>
+
+    <iframe id="subapp-frame" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+  </div>
+
+  <script type="module">
+    import { checkAuth, addLogoutButton, currentUser } from '/js/auth.mjs';
+
+    // 粒子背景立即渲染，不受登录影响
+    (function() {
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      function resize() {
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const count = Math.min(120, Math.floor(canvas.width * canvas.height / 12000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 2 + 0.5, a: Math.random() * 0.4 + 0.1,
+          p: Math.random() * Math.PI * 2, s: Math.random() * 0.02 + 0.005,
+        }));
+      }
+      window.addEventListener('resize', resize);
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy; p.p += p.s;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          const pa = p.a * (0.6 + 0.4 * Math.sin(p.p));
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(47, 220, 255, ${pa})`; ctx.fill();
+        }
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 150) {
+              ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(47, 220, 255, ${(1 - dist / 150) * 0.12})`;
+              ctx.lineWidth = 0.5; ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      resize(); animate();
+    })();
+
+    // 认证检查 - 未登录时弹登录窗，阻止后续初始化
+    if (!checkAuth()) {
+      document.addEventListener('auth-done', initApp);
+    } else {
+      initApp();
+    }
+
+    function initApp() {
+      addLogoutButton();
+      initNav();
+      initSettings();
+    }
+
+    function initSettings() {
+      const user = currentUser();
+      const settingsBtn = document.getElementById('settings-btn');
+
+      // Settings button always visible, populate user fields if logged in
+      if (user) {
+        document.getElementById('set-old-pwd').value = user;
+        document.getElementById('ticket-user').value = user;
+      }
+
+      settingsBtn.addEventListener('click', () => {
+        const user2 = currentUser();
+        document.getElementById('set-old-pwd').value = user2 || '';
+        document.getElementById('set-old-pwd-input').style.display = user2 ? 'block' : 'none';
+        document.getElementById('ticket-user').value = user2 || '';
+        document.getElementById('set-pwd-msg').className = 'tip';
+        document.getElementById('set-pwd-msg').textContent = user2 ? '输入原密码可直接修改，或点击忘记密码提交审批' : '请先登录';
+        document.getElementById('ticket-msg').className = 'tip';
+        document.getElementById('ticket-msg').textContent = user2 ? '工单会提交给开发者后台处理' : '请先登录';
+        document.getElementById('settings-modal').classList.add('active');
+      });
+
+      // Night mode
+      const nm = document.getElementById('night-mode');
+      const savedTheme = localStorage.getItem('zhdl_theme');
+      if (savedTheme === 'light') { nm.checked = false; applyTheme('light'); }
+      nm.addEventListener('change', () => {
+        const mode = nm.checked ? 'dark' : 'light';
+        localStorage.setItem('zhdl_theme', mode);
+        applyTheme(mode);
+      });
+
+      // Password change - direct (with old password)
+      function resetPwdMsg() {
+        document.getElementById('set-pwd-msg').className = 'tip';
+      }
+      document.getElementById('set-pwd-btn').addEventListener('click', async () => {
+        const oldPwd = document.getElementById('set-old-pwd-input').value.trim();
+        const newPwd = document.getElementById('set-new-pwd').value.trim();
+        if (!oldPwd) {
+          document.getElementById('set-pwd-msg').className = 'err';
+          document.getElementById('set-pwd-msg').textContent = '请输入原密码';
+          return;
+        }
+        if (!newPwd || newPwd.length < 4) {
+          document.getElementById('set-pwd-msg').className = 'err';
+          document.getElementById('set-pwd-msg').textContent = '密码至少4位';
+          return;
+        }
+        try {
+          const r = await fetch('/api/change-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, oldPassword: oldPwd, newPassword: newPwd }),
+          });
+          const d = await r.json();
+          document.getElementById('set-pwd-msg').className = d.ok ? 'suc' : 'err';
+          document.getElementById('set-pwd-msg').textContent = d.msg;
+          if (d.ok) {
+            document.getElementById('set-old-pwd-input').value = '';
+            document.getElementById('set-new-pwd').value = '';
+          }
+        } catch {
+          document.getElementById('set-pwd-msg').className = 'err';
+          document.getElementById('set-pwd-msg').textContent = '网络错误';
+        }
+      });
+
+      // Password change - forgot password (admin approval)
+      document.getElementById('set-forgot-pwd-btn').addEventListener('click', async () => {
+        const newPwd = document.getElementById('set-new-pwd').value.trim();
+        if (!newPwd || newPwd.length < 4) {
+          document.getElementById('set-pwd-msg').className = 'err';
+          document.getElementById('set-pwd-msg').textContent = '密码至少4位';
+          return;
+        }
+        try {
+          const r = await fetch('/api/request-password-change', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, newPassword: newPwd }),
+          });
+          const d = await r.json();
+          document.getElementById('set-pwd-msg').className = d.ok ? 'suc' : 'err';
+          document.getElementById('set-pwd-msg').textContent = d.msg;
+          if (d.ok) document.getElementById('set-new-pwd').value = '';
+        } catch {
+          document.getElementById('set-pwd-msg').className = 'err';
+          document.getElementById('set-pwd-msg').textContent = '网络错误';
+        }
+      });
+
+      // Submit ticket
+      document.getElementById('ticket-btn').addEventListener('click', async () => {
+        const title = document.getElementById('ticket-title').value.trim();
+        const content = document.getElementById('ticket-content').value.trim();
+        if (!title) {
+          document.getElementById('ticket-msg').className = 'err';
+          document.getElementById('ticket-msg').textContent = '请输入工单标题';
+          return;
+        }
+        try {
+          const r = await fetch('/api/ticket', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, title, content }),
+          });
+          const d = await r.json();
+          document.getElementById('ticket-msg').className = d.ok ? 'suc' : 'err';
+          document.getElementById('ticket-msg').textContent = d.msg;
+          if (d.ok) { document.getElementById('ticket-title').value = ''; document.getElementById('ticket-content').value = ''; }
+        } catch {
+          document.getElementById('ticket-msg').className = 'err';
+          document.getElementById('ticket-msg').textContent = '网络错误';
+        }
+      });
+    }
+
+    function applyTheme(mode) {
+      if (mode === 'light') {
+        // Warm amber/sepia tones
+        document.body.style.background = '#f5efe0';
+        document.body.style.color = '#3d3229';
+        document.getElementById('cover').style.background = 'rgba(245,239,224,0.92)';
+        const scene = document.querySelector('#scene');
+        if (scene) scene.style.background = 'radial-gradient(ellipse at 50% 40%, #ede4d0 0%, #f0e8d8 60%, #f5efe0 100%)';
+        document.querySelectorAll('.cover-btn').forEach(b => {
+          b.style.borderColor = 'rgba(100,70,40,0.15)';
+          b.style.color = '#3d3229';
+        });
+        document.querySelectorAll('.cover-btn .desc').forEach(d => { d.style.color = 'rgba(60,50,40,0.45)'; });
+        const st = document.getElementById('settings-btn');
+        if (st) { st.style.borderColor = 'rgba(100,70,40,0.15)'; st.style.color = 'rgba(60,50,40,0.5)'; }
+      } else {
+        document.body.style.background = '';
+        document.body.style.color = '';
+        document.getElementById('cover').style.background = '';
+        const scene = document.querySelector('#scene');
+        if (scene) scene.style.background = '';
+        document.querySelectorAll('.cover-btn').forEach(b => {
+          b.style.borderColor = '';
+          b.style.color = '';
+        });
+        document.querySelectorAll('.cover-btn .desc').forEach(d => { d.style.color = ''; });
+        const st = document.getElementById('settings-btn');
+        if (st) { st.style.borderColor = ''; st.style.color = ''; }
+      }
+    }
+
+    function initNav() {
+      const cover = document.getElementById('cover');
+      const container = document.getElementById('subapp-container');
+      const frame = document.getElementById('subapp-frame');
+      const backBtn = document.getElementById('back-btn');
+      const loading = document.getElementById('loading');
+      const buttons = document.querySelectorAll('.cover-btn');
+      const APP_MAP = {};
+      buttons.forEach(b => { APP_MAP[b.dataset.url] = b.dataset.title || ''; });
+      let currentApp = null;
+
+      function navigate(url) {
+      if (url === currentApp) return;
+      currentApp = url;
+      cover.classList.add('hidden');
+      container.classList.add('active');
+      document.getElementById('back-btn').classList.remove('hidden');
+      document.getElementById('settings-btn').classList.add('hidden');
+      loading.classList.add('active');
+      window.history.pushState({ app: url }, '', '?app=' + encodeURIComponent(url));
+      frame.onload = () => loading.classList.remove('active');
+      frame.src = url;
+    }
+    function goHome() {
+      frame.src = 'about:blank';
+      container.classList.remove('active');
+      document.getElementById('back-btn').classList.add('hidden');
+      document.getElementById('settings-btn').classList.remove('hidden');
+      cover.classList.remove('hidden');
+      loading.classList.remove('active');
+      currentApp = null;
+      window.history.pushState({ cover: true }, '', '/');
+    }
+    // 开发者平台按钮：权限检查
+    document.getElementById('dev-platform-btn').addEventListener('click', () => {
+      const user = currentUser();
+      if (user === 'zhdl') {
+        navigate('/admin.html');
+      } else if (user) {
+        // 已登录但不是 zhdl
+        const toast = document.getElementById('auth-toast') || (() => {
+          const el = document.createElement('div');
+          el.id = 'auth-toast';
+          Object.assign(el.style, {
+            position:'fixed', top:'50%', left:'50%', transform:'translate(-50%,-50%)',
+            zIndex:9999, padding:'24px 40px', borderRadius:'12px',
+            background:'rgba(20,30,50,0.95)', backdropFilter:'blur(8px)',
+            border:'1px solid rgba(255,80,80,0.3)', color:'#e0e8f0',
+            fontSize:'15px', textAlign:'center',
+            boxShadow:'0 20px 60px rgba(0,0,0,0.5)',
+            transition:'opacity 0.3s, transform 0.3s'
+          });
+          el.innerHTML = '<div style="font-size:36px;margin-bottom:12px;">🔒</div><div style="font-weight:600;margin-bottom:4px;">没有权限</div><div style="font-size:13px;color:#8899aa;">仅 zhdl 可访问开发者平台/div>';
+          el.addEventListener('click', () => { el.style.opacity = '0'; el.style.transform = 'translate(-50%,-50%) scale(0.9)'; setTimeout(() => el.remove(), 300); });
+          document.body.appendChild(el);
+          return el;
+        })();
+        toast.style.opacity = '1'; toast.style.transform = 'translate(-50%,-50%) scale(1)';
+        setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,-50%) scale(0.9)'; setTimeout(() => toast.remove(), 300); }, 2500);
+      } else {
+        // 未登录（理论上不会触发，checkAuth 已拦截）
+        const authModal = document.getElementById('auth-modal');
+        if (authModal) authModal.style.display = 'flex';
+      }
+    });
+    buttons.forEach(b => { if (b.dataset.url) b.addEventListener('click', () => navigate(b.dataset.url)); });
+    backBtn.addEventListener('click', goHome);
+    window.addEventListener('popstate', e => {
+      if (e.state && e.state.app) {
+        const url = e.state.app; currentApp = url;
+        cover.classList.add('hidden'); container.classList.add('active');
+        document.getElementById('back-btn').classList.remove('hidden');
+        document.getElementById('settings-btn').classList.add('hidden');
+          frame.onload = () => loading.classList.remove('active');
+        frame.src = url;
+      } else { goHome(); }
+    });
+    (function init() {
+      const p = new URLSearchParams(location.search).get('app');
+      if (p && APP_MAP[p]) navigate(p);
+    })();
+    }
+  </script>
+</body>
+</html>

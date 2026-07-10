@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHDL 智能航运气象系统</title>
+  <link rel="stylesheet" href="./css/cover.css" />
+</head>
+<body>
+
+  <div id="scene"><canvas id="canvas"></canvas></div>
+
+  <div id="cover">
+    <div class="zhdl-logo">
+      <img src="/frontend/src/img/logo.png" alt="ZHDL" class="logo-img" />
+    </div>
+    <div class="title-block">
+      <div class="cover-title">智能航运气象系统</div>
+      <div class="cover-sub">Intelligent Maritime · Logistics · Health Intelligence Platform</div>
+    </div>
+    <div class="cover-buttons">
+      <button class="cover-btn" data-url="/tem/index.html" data-title="气象监控">
+        <span class="icon">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="2"/><line x1="32" y1="8" x2="32" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="32" y1="60" x2="32" y2="56" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="4" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="32" x2="56" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M32 20 Q42 22 42 30 Q44 38 36 38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="label">气象监控</span>
+        <span class="desc">全球灾害预警 · 实时气象</span>
+      </button>
+      <button class="cover-btn" data-url="/global/dist/index.html" data-title="全球航线">
+        <span class="icon">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M32 14 Q36 22 42 22 Q44 22 46 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M32 50 Q28 44 24 42 Q20 40 18 42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="32" x2="18" y2="32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="46" y1="32" x2="50" y2="32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M28 26 L32 32 L38 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="2" fill="currentColor"/></svg>
+        </span>
+        <span class="label">全球航线</span>
+        <span class="desc">航运物流 · 供应链情报</span>
+      </button>
+      <button class="cover-btn" data-url="/global-repo-temp/docs/global-screen/index.html" data-title="健康资源">
+        <span class="icon">
+          <svg viewBox="0 0 64 64"><path d="M32 12 L32 52" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 32 L52 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <span class="label">健康资源</span>
+        <span class="desc">全球医疗资源 · 健康数据</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="loading"><div class="spinner"></div></div>
+
+  <!-- Navigation Bar -->
+  <div id="navbar">
+    <button id="back-btn"><span class="arrow">←</span> 返回首页</button>
+    <span id="navbar-dot"></span>
+    <span id="navbar-title"></span>
+    <span id="cover-mini-link"><span class="zhdl-mini">ZHDL</span> 首页</span>
+  </div>
+
+  <div id="subapp-container">
+    <iframe id="subapp-frame"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+      title="子应用容器"></iframe>
+  </div>
+
+  <script type="module">
+    import initParticles from './js/particles.mjs';
+    import {
+      registerApp,
+      navigateTo,
+      goBackToCover,
+      handlePopState,
+      handleInitialUrl,
+    } from './js/nav.mjs';
+    import { checkAuth, addLogoutButton } from './js/auth.mjs';
+
+    const cover = document.getElementById('cover');
+    const container = document.getElementById('subapp-container');
+    const frame = document.getElementById('subapp-frame');
+    const navbar = document.getElementById('navbar');
+    const backBtn = document.getElementById('back-btn');
+    const navbarTitle = document.getElementById('navbar-title');
+    const coverMiniLink = document.getElementById('cover-mini-link');
+    const loading = document.getElementById('loading');
+    const buttons = document.querySelectorAll('.cover-btn');
+    const navOptions = { cover, container, frame, navbar, navbarTitle, loading };
+
+    // 先启动认证流程
+    const authed = checkAuth();
+
+    if (authed) {
+      // 已登录 — 正常初始化
+      addLogoutButton();
+      initApp();
+    } else {
+      // 等待登录后再初始化
+      document.addEventListener('auth-logged-in', () => {
+        addLogoutButton();
+        initApp();
+      });
+    }
+
+    function initApp() {
+      buttons.forEach(btn => registerApp(btn.dataset.url, { title: btn.dataset.title, icon: '' }));
+      initParticles();
+      buttons.forEach(btn => btn.addEventListener('click', () => navigateTo(btn.dataset.url, navOptions)));
+      backBtn.addEventListener('click', () => goBackToCover(navOptions));
+      coverMiniLink.addEventListener('click', () => goBackToCover(navOptions));
+      window.addEventListener('popstate', (e) => handlePopState(e, navOptions));
+      handleInitialUrl(navOptions);
+    }
+  </script>
+</body>
+</html>
