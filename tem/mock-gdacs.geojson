@@ -1,0 +1,192 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [140.0, 36.0]
+      },
+      "properties": {
+        "id": "eq-2026-001",
+        "title": "M7.2 Earthquake - Honshu, Japan",
+        "eventType": "earthquake",
+        "alertLevel": "red",
+        "country": "Japan",
+        "areaName": "Honshu Region",
+        "updatedAt": "2026-06-15T08:30:00Z",
+        "description": "A major earthquake of magnitude 7.2 struck off the east coast of Honshu, Japan. Tsunami warnings issued for coastal areas. Evacuations underway in Miyagi and Fukushima prefectures."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [124.0, 14.0]
+      },
+      "properties": {
+        "id": "tc-2026-001",
+        "title": "Super Typhoon Karding - Philippines",
+        "eventType": "tropical_cyclone",
+        "alertLevel": "red",
+        "country": "Philippines",
+        "areaName": "Luzon Region",
+        "updatedAt": "2026-06-14T16:00:00Z",
+        "description": "Super Typhoon Karding is approaching Luzon with sustained winds of 240 km/h. Storm surge warnings active for coastal communities. Thousands evacuated to shelters."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [115.0, -8.0]
+      },
+      "properties": {
+        "id": "vo-2026-001",
+        "title": "Mount Agung Eruption - Bali, Indonesia",
+        "eventType": "volcano",
+        "alertLevel": "orange",
+        "country": "Indonesia",
+        "areaName": "Bali",
+        "updatedAt": "2026-06-15T12:00:00Z",
+        "description": "Mount Agung has entered an active eruption phase, spewing ash up to 4,000 meters. Flight warnings issued for Bali airspace. Local residents within 6 km radius advised to evacuate."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.0, 22.0]
+      },
+      "properties": {
+        "id": "fl-2026-001",
+        "title": "Severe Flooding - Bihar, India",
+        "eventType": "flood",
+        "alertLevel": "red",
+        "country": "India",
+        "areaName": "Bihar State",
+        "updatedAt": "2026-06-15T10:00:00Z",
+        "description": "Monsoon flooding has submerged large areas of Bihar, affecting over 2 million people. River Ganges above danger level. Rescue operations ongoing with military assistance."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-119.5, 35.0]
+      },
+      "properties": {
+        "id": "wf-2026-001",
+        "title": "Oak Wildfire - California, USA",
+        "eventType": "wildfire",
+        "alertLevel": "red",
+        "country": "United States",
+        "areaName": "Central California",
+        "updatedAt": "2026-06-14T22:00:00Z",
+        "description": "The Oak Wildfire has burned over 50,000 acres in Kern County. Extreme fire behavior driven by high temperatures and dry winds. Multiple communities under evacuation orders."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-72.0, -35.0]
+      },
+      "properties": {
+        "id": "eq-2026-002",
+        "title": "M6.8 Earthquake - Maule, Chile",
+        "eventType": "earthquake",
+        "alertLevel": "orange",
+        "country": "Chile",
+        "areaName": "Maule Region",
+        "updatedAt": "2026-06-13T04:00:00Z",
+        "description": "A magnitude 6.8 earthquake struck the Maule region, causing moderate damage to older buildings. No tsunami warning issued. Aftershocks continuing."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-18.0, 64.0]
+      },
+      "properties": {
+        "id": "vo-2026-002",
+        "title": "Katla Volcano Unrest - Iceland",
+        "eventType": "volcano",
+        "alertLevel": "orange",
+        "country": "Iceland",
+        "areaName": "Mýrdalsjökull Glacier",
+        "updatedAt": "2026-06-15T06:00:00Z",
+        "description": "Increased seismic activity detected at Katla volcano beneath Mýrdalsjökull glacier. Elevated alert level due to potential glacial outburst flooding. Monitoring stations reinforced."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.0, 2.0]
+      },
+      "properties": {
+        "id": "dr-2026-001",
+        "title": "Severe Drought - Horn of Africa",
+        "eventType": "drought",
+        "alertLevel": "red",
+        "country": "Ethiopia, Somalia, Kenya",
+        "areaName": "Horn of Africa",
+        "updatedAt": "2026-06-12T00:00:00Z",
+        "description": "Catastrophic drought conditions continue across the Horn of Africa. Five consecutive failed rainy seasons have led to severe food insecurity affecting 20+ million people."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-78.0, 18.0]
+      },
+      "properties": {
+        "id": "tc-2026-002",
+        "title": "Hurricane Maria - Caribbean",
+        "eventType": "tropical_cyclone",
+        "alertLevel": "red",
+        "country": "Caribbean Islands",
+        "areaName": "Lesser Antilles",
+        "updatedAt": "2026-06-15T14:00:00Z",
+        "description": "Category 4 Hurricane Maria tracking through the Caribbean. Hurricane warnings issued for Puerto Rico, Dominican Republic, and Bahamas. Storm surge expected up to 15 feet."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.0, 50.0]
+      },
+      "properties": {
+        "id": "fl-2026-002",
+        "title": "Flooding - Rhine Valley, Germany",
+        "eventType": "flood",
+        "alertLevel": "orange",
+        "country": "Germany",
+        "areaName": "Rhine Valley",
+        "updatedAt": "2026-06-14T08:00:00Z",
+        "description": "Heavy rainfall has caused the Rhine River to reach critical levels. Flood warnings active in North Rhine-Westphalia and Rhineland-Palatinate. Sandbagging operations underway in Cologne and Koblenz."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [127.0, 37.0]
+      },
+      "properties": {
+        "id": "fl-2026-003",
+        "title": "Monsoon Flooding - Korean Peninsula",
+        "eventType": "flood",
+        "alertLevel": "green",
+        "country": "South Korea",
+        "areaName": "Gyeonggi Province",
+        "updatedAt": "2026-06-15T18:00:00Z",
+        "description": "Seasonal monsoon rains causing localized flooding in low-lying areas. River levels monitored but below danger thresholds. Precautionary advisories issued for Seoul metropolitan area."
+      }
+    }
+  ]
+}

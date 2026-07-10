@@ -1,0 +1,19 @@
+{
+  "name": "gdacs-map",
+  "version": "1.0.0",
+  "description": "> A web-based global disaster map built with [MapLibre GL JS](https://maplibre.org/).   > Fetches live data from the **GDACS API** (Global Disaster Alert and Coordination System).   > Inspired by Google Maps UI and information architecture — no Google SDKs or proprietary tiles.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node server.js .",
+    "dev": "node server.js . 8080",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "maplibre-gl": "^4.7.1",
+    "ws": "^8.21.0"
+  }
+}

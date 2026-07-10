@@ -29,7 +29,6 @@ index_fixed.html
 
 # Local copied repositories / temporary workspaces
 global-repo-temp/
-tem/
 
 # Global logistics app: keep source/config, ignore generated/local-heavy files
 global/node_modules/
@@ -52,6 +51,22 @@ global/server/worker-test-err.log
 global/server/test*.mjs
 global/server/data/aircraft-points.json
 global/server/data/aircraft-trails.json
+
+# GDACS map app: keep runnable source, ignore dependencies/local outputs
+tem/node_modules/
+tem/global-repo-temp/
+tem/users.json
+tem/*.log
+tem/*_err.log
+tem/proxy_test.json
+tem/ais_join.html
+tem/app_temp.js
+tem/market_chunk.js
+tem/write_auth.py
+tem/test_*.cjs
+tem/test_*.mjs
+tem/_*
+tem/__*
 
 # Build/cache output
 dist/

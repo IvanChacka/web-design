@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Disaster Monitor</title>
+
+  <!-- MapLibre GL JS (local install via npm) -->
+  <script src="node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css" />
+</head>
+<body>
+
+  <!-- Map Container -->
+  <div id="map-container"></div>
+
+  <!-- Map Error Overlay -->
+  <div id="map-error">
+    <div class="error-icon">&#x1F5FA;&#xFE0F;</div>
+    <h2>Map Could Not Load</h2>
+    <p>
+      The map tiles failed to load. This may be due to a network issue,
+      a CORS restriction, or the OpenFreeMap service being temporarily unavailable.
+    </p>
+    <button class="retry-btn" id="retry-btn">Try Again</button>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Sidebar Toggle (mobile) -->
+  <button id="sidebar-toggle" aria-label="Toggle panel">&#x2630;</button>
+
+  <!-- Search Bar -->
+  <div id="search-container">
+    <div id="search-box">
+      <span class="search-icon">&#x1F50D;</span>
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Search disaster, country, port, airport"
+        autocomplete="off"
+      />
+    </div>
+    <div id="search-results"></div>
+  </div>
+
+  <!-- Sidebar / Left Panel -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <h1>Global Disaster Monitor</h1>
+      <div class="subtitle">GDACS-style event tracking</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-active">0</div>
+        <div class="stat-label">Active Events</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value color-red" id="stat-red">0</div>
+        <div class="stat-label">Red Alerts</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value color-orange" id="stat-orange">0</div>
+        <div class="stat-label">Orange Alerts</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value color-green" id="stat-green">0</div>
+        <div class="stat-label">Green Alerts</div>
+      </div>
+    </div>
+
+    <!-- Event Type Filter -->
+    <div class="filter-section">
+      <div class="filter-section-title">Event Type</div>
+      <div class="filter-options" id="type-filters">
+        <button class="filter-chip active" data-type="earthquake">
+          <span class="chip-icon">&#x1F534;</span> Earthquake
+        </button>
+        <button class="filter-chip active" data-type="tropical_cyclone">
+          <span class="chip-icon">&#x1F300;</span> Cyclone
+        </button>
+        <button class="filter-chip active" data-type="flood">
+          <span class="chip-icon">&#x1F30A;</span> Flood
+        </button>
+        <button class="filter-chip active" data-type="volcano">
+          <span class="chip-icon">&#x1F30B;</span> Volcano
+        </button>
+        <button class="filter-chip active" data-type="wildfire">
+          <span class="chip-icon">&#x1F525;</span> Wildfire
+        </button>
+        <button class="filter-chip active" data-type="drought">
+          <span class="chip-icon">&#x2600;&#xFE0F;</span> Drought
+        </button>
+      </div>
+    </div>
+
+    <!-- Alert Level Filter -->
+    <div class="filter-section">
+      <div class="filter-section-title">Alert Level</div>
+      <div class="filter-options">
+        <button class="filter-chip active" data-level="red">
+          <span class="chip-dot red"></span> Red
+        </button>
+        <button class="filter-chip active" data-level="orange">
+          <span class="chip-dot orange"></span> Orange
+        </button>
+        <button class="filter-chip active" data-level="green">
+          <span class="chip-dot green"></span> Green
+        </button>
+      </div>
+    </div>
+
+    <!-- Reset View -->
+    <button class="reset-btn" id="reset-view">&#x1F504; Reset View</button>
+  </aside>
+
+  <!-- Legend (right side) -- explains basemap (OSM raster) + disaster overlay elements -->
+  <div id="legend">
+    <div class="legend-section">
+      <div class="legend-title">Map Legend (OSM)</div>
+      <div class="legend-item">
+        <span class="legend-swatch" style="background:#e6e6e6;"></span>
+        <span class="legend-label">Local roads / areas</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch" style="background:#fff3a8;border:1px solid #e0c34a;"></span>
+        <span class="legend-label">Major highways</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch" style="background:#b5d6f0;"></span>
+        <span class="legend-label">Water bodies</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch" style="background:#cdebb0;"></span>
+        <span class="legend-label">Parks / vegetation</span>
+      </div>
+      <div class="legend-item">
+        <span>&#x1F682;</span>
+        <span class="legend-label">Railways</span>
+      </div>
+      <div class="legend-item">
+        <span>&#x1F3D9;&#xFE0F;</span>
+        <span class="legend-label">Urban / built-up</span>
+      </div>
+    </div>
+
+    <hr class="legend-divider" />
+
+    <div class="legend-section">
+      <div class="legend-title">Disaster Overlay</div>
+      <div class="legend-item">
+        <span class="legend-dot red"></span>
+        <span class="legend-label">Red &mdash; Severe alert</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot orange"></span>
+        <span class="legend-label">Orange &mdash; Moderate</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot green"></span>
+        <span class="legend-label">Green &mdash; Advisory</span>
+      </div>
+      <div class="legend-item" style="margin-top:2px;">
+        <span class="legend-glow red-glow"></span>
+        <span class="legend-label">Affected area (glow)</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-polygon-sample"></span>
+        <span class="legend-label">Hover: region polygon</span>
+      </div>
+    </div>
+
+    <hr class="legend-divider" />
+
+    <div class="legend-section">
+      <div class="legend-title">Event Types</div>
+      <div class="legend-item">&#x1F534; <span class="legend-label">Earthquake</span></div>
+      <div class="legend-item">&#x1F300; <span class="legend-label">Tropical Cyclone</span></div>
+      <div class="legend-item">&#x1F30A; <span class="legend-label">Flood</span></div>
+      <div class="legend-item">&#x1F30B; <span class="legend-label">Volcano</span></div>
+      <div class="legend-item">&#x1F525; <span class="legend-label">Wildfire</span></div>
+      <div class="legend-item">&#x2600;&#xFE0F; <span class="legend-label">Drought</span></div>
+    </div>
+
+    <hr class="legend-divider" />
+
+    <div class="legend-section">
+      <div class="legend-title">Controls</div>
+      <div class="legend-tip">&#x1F5B1;&#xFE0F; Hover marker &mdash; area polygon</div>
+      <div class="legend-tip">&#x1F446; Click event &mdash; details &amp; links</div>
+      <div class="legend-tip">&#x1F50D; Left panel &mdash; filter events</div>
+    </div>
+
+    <hr class="legend-divider" />
+
+    <div class="legend-source">
+      Data: <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a>
+      &middot; Tiles: <a href="https://www.openstreetmap.de/" target="_blank" rel="noopener">OSM.de</a>
+    </div>
+    <div class="legend-source" style="margin-top:2px;font-size:10px;">
+      GDACS updates every ~6 hours
+    </div>
+  </div>
+
+  <!-- Map Controls (bottom-right) -->
+  <div id="map-controls">
+    <button class="map-control-btn" id="btn-zoom-in" title="Zoom in" aria-label="Zoom in">
+      &#xFF0B;
+    </button>
+    <button class="map-control-btn" id="btn-zoom-out" title="Zoom out" aria-label="Zoom out">
+      &#xFF0D;
+    </button>
+    <button class="map-control-btn" id="btn-locate" title="Locate me" aria-label="Locate my position">
+      &#x25CE;
+    </button>
+    <button class="map-control-btn" id="btn-reset-bearing" title="Reset view" aria-label="Reset bearing and pitch">
+      &#x1F9ED;
+    </button>
+  </div>
+
+  <!-- AI Disaster Chat -->
+  <button id="ai-chat-toggle" aria-label="Toggle AI assistant">&#x1F916;</button>
+  <div id="ai-chat-panel">
+    <div class="ai-chat-header">
+      <span>&#x1F916; AI &#x707E;&#x5BB3;&#x5206;&#x6790;</span>
+      <button id="ai-chat-close" aria-label="Close">&#x2715;</button>
+    </div>
+    <div id="ai-chat-messages">
+      <div class="ai-msg ai-msg-system">
+        <div class="ai-msg-content">&#x70B9;&#x51FB;&#x5730;&#x56FE;&#x4E0A;&#x7684;&#x707E;&#x5BB3;&#x4E8B;&#x4EF6;&#xFF0C;&#x6211;&#x53EF;&#x4EE5;&#x5E2E;&#x4F60;&#x5206;&#x6790;&#x5176;&#x5BF9;&#x5168;&#x7403;&#x4F9B;&#x5E94;&#x94FE;&#x3001;&#x7269;&#x6D41;&#x3001;&#x8D44;&#x6E90;&#x4EF7;&#x683C;&#x7B49;&#x65B9;&#x9762;&#x7684;&#x5F71;&#x54CD;&#x3002;</div>
+      </div>
+    </div>
+    <div class="ai-chat-suggestions" id="ai-chat-suggestions">
+      <button class="ai-suggestion-chip" data-q="&#x4F9B;&#x5E94;&#x94FE;&#x5F71;&#x54CD;">&#x1F4E6; &#x4F9B;&#x5E94;&#x94FE;&#x5F71;&#x54CD;</button>
+      <button class="ai-suggestion-chip" data-q="&#x7ECF;&#x6D4E;&#x635F;&#x5931;&#x8BC4;&#x4F30;">&#x1F4B0; &#x7ECF;&#x6D4E;&#x635F;&#x5931;&#x8BC4;&#x4F30;</button>
+      <button class="ai-suggestion-chip" data-q="&#x5927;&#x5B97;&#x5546;&#x54C1;&#x4EF7;&#x683C;">&#x1F4C8; &#x5927;&#x5B97;&#x5546;&#x54C1;&#x4EF7;&#x683C;</button>
+      <button class="ai-suggestion-chip" data-q="&#x6E2F;&#x53E3;&#x7269;&#x6D41;&#x4E2D;&#x65AD;">&#x1F6A2; &#x6E2F;&#x53E3;&#x7269;&#x6D41;&#x4E2D;&#x65AD;</button>
+      <button class="ai-suggestion-chip" data-q="&#x6B21;&#x751F;&#x707E;&#x5BB3;&#x98CE;&#x9669;">&#x26A0;&#xFE0F; &#x6B21;&#x751F;&#x707E;&#x5BB3;&#x98CE;&#x9669;</button>
+      <button class="ai-suggestion-chip" data-q="&#x5E94;&#x5BF9;&#x5EFA;&#x8BAE;">&#x1F4CB; &#x5E94;&#x5BF9;&#x5EFA;&#x8BAE;</button>
+    </div>
+    <div class="ai-chat-input-row">
+      <input id="ai-chat-input" type="text" placeholder="&#x8F93;&#x5165;&#x95EE;&#x9898;..." autocomplete="off" />
+      <button id="ai-chat-send" aria-label="Send">&#x27A4;</button>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
